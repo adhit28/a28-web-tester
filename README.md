@@ -1,6 +1,6 @@
 # A28 Web Tester
 
-A Codex skill created by adhit28 for focused browser-based web and UI/UX testing.
+A Codex skill for focused browser-based web and UI/UX testing. Maintained by adhit28.
 
 ## What It Helps With
 
