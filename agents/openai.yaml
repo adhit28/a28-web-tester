@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI/UX Tester"
+  short_description: "Browser-based UI/UX testing"
+  default_prompt: "Use $ui-ux-tester to test this app in a real browser for usability, broken links, blockers, scrolling, animations, and user-flow issues."
