@@ -1,9 +1,11 @@
 ---
-name: ui-ux-tester
-description: Browser-based UI/UX testing for websites and web apps. Use when Codex needs to act like a human product tester in a real browser and evaluate whether the interface is usable, understandable, polished, and functionally sound, including user flows, broken or wrong links, navigation, forms, buttons, modals, animation and transition behavior, scroll behavior, responsive layouts, blockers, visual regressions, confusing UX, console errors, network failures, accessibility basics, and release-readiness issues before shipping.
+name: a28-web-tester
+description: Browser-based web and UI/UX testing for websites and web apps. Use when Codex needs to act like a human product tester in a real browser and evaluate whether the interface is usable, understandable, polished, and functionally sound, including user flows, broken or wrong links, navigation, forms, buttons, modals, animation and transition behavior, scroll behavior, responsive layouts, blockers, visual regressions, confusing UX, console errors, network failures, accessibility basics, cross-browser checks when requested, and release-readiness issues before shipping.
 ---
 
-# UI/UX Tester
+# A28 Web Tester
+
+Created by Adhit as part of the `a28` custom skill set.
 
 ## Overview
 
@@ -13,7 +15,13 @@ Default to a focused pass, not a full-site audit. Test the primary route, top na
 
 ## Boundary
 
-Use `ui-ux-tester` when the task is to exercise an existing UI and find user-facing issues. Use `ui-ux-assistant` when the task is to design, redesign, polish, critique, or implement UI improvements. If a request includes both testing and fixing, test first with this skill, then use the findings to guide implementation or design work.
+Use `a28-web-tester` when the task is to exercise an existing UI and find user-facing issues. Use `a28-ui-ux-assistant` when the task is to design, redesign, polish, critique, or implement UI improvements. If a request includes both testing and fixing, test first with this skill, then use the findings to guide implementation or design work.
+
+## Browser Dependencies
+
+Default to one available browser, usually Chromium, for speed. For requested cross-browser coverage, use Chromium, Firefox, and WebKit/Safari when available. If required Playwright browsers or dependencies are missing, ask before installing them; do not install automatically.
+
+When the user approves installation, use the project's normal Playwright setup when present, or suggest commands such as `npx playwright install` or `npx playwright install firefox webkit`. If installation is not approved or not possible, continue with available browsers and report cross-browser coverage as untested.
 
 ## Workflow
 

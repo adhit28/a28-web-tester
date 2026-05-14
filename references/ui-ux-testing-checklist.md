@@ -4,6 +4,14 @@ Use this checklist for broad browser-based UI/UX testing passes. Prioritize crit
 
 Do not run this entire checklist by default. Use a focused smoke and critical-flow pass unless the user explicitly asks for a full audit, exhaustive test, complete QA, all pages, all links, or every component.
 
+## Browser Coverage
+
+- Default to one available browser, usually Chromium, for focused testing.
+- For cross-browser requests, test Chromium, Firefox, and WebKit/Safari when available.
+- If requested browsers are missing, ask before installing Playwright browsers or dependencies.
+- If installation is skipped or blocked, continue with available browsers and list missing browsers under untested coverage.
+- Include WebKit or mobile Safari-style coverage when the app explicitly targets iOS/Safari behavior.
+
 ## Test Charter
 
 - Define the user type, goal, entry route, and success criteria for the pass.
@@ -11,6 +19,7 @@ Do not run this entire checklist by default. Use a focused smoke and critical-fl
 - State the intended scope: focused smoke, targeted flow test, broad audit, or exhaustive audit.
 - Note assumptions about auth, data, feature flags, integrations, and device support.
 - Decide the minimum viewport set before testing: desktop and mobile by default, tablet when layout changes meaningfully.
+- Decide whether single-browser or cross-browser coverage is requested.
 - Keep a coverage matrix with route or screen, role or auth state, viewport, actions tested, and evidence captured.
 
 ## Setup
