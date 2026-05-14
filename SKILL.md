@@ -5,7 +5,7 @@ description: Browser-based web and UI/UX testing for websites and web apps. Use 
 
 # A28 Web Tester
 
-Created by Adhit as part of the `a28` custom skill set.
+Created by adhit28 as part of the `a28` custom skill set.
 
 ## Overview
 
