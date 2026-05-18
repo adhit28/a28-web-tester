@@ -1,6 +1,6 @@
 ---
 name: a28-web-tester
-description: Browser-based web and UI/UX testing for websites and web apps. Use when Codex needs to act like a human product tester in a real browser and evaluate whether the interface is usable, understandable, polished, and functionally sound, including user flows, broken or wrong links, navigation, forms, buttons, modals, animation and transition behavior, scroll behavior, responsive layouts, blockers, visual regressions, confusing UX, console errors, network failures, accessibility basics, cross-browser checks when requested, and release-readiness issues before shipping.
+description: Browser-based web and UI/UX testing for websites and web apps. Use when an assistant needs to act like a human product tester in a real browser and evaluate whether the interface is usable, understandable, polished, and functionally sound, including user flows, broken or wrong links, navigation, forms, buttons, modals, animation and transition behavior, scroll behavior, responsive layouts, blockers, visual regressions, confusing UX, console errors, network failures, accessibility basics, cross-browser checks when requested, and release-readiness issues before shipping.
 ---
 
 # A28 Web Tester
@@ -19,7 +19,7 @@ Use `a28-web-tester` when the task is to exercise an existing UI and find user-f
 
 ## Browser Dependencies
 
-Default to one available browser, usually Chromium, for speed. For requested cross-browser coverage, use Chromium, Firefox, and WebKit/Safari when available. If required Playwright browsers or dependencies are missing, ask before installing them; do not install automatically.
+Default to one available browser, usually Chromium, for speed. Use equivalent browser automation, screenshot, or browser-inspection tools when Playwright is unavailable. For requested cross-browser coverage, use Chromium, Firefox, and WebKit/Safari when available. If required Playwright browsers or dependencies are missing, ask before installing them; do not install automatically.
 
 When the user approves installation, use the project's normal Playwright setup when present, or suggest commands such as `npx playwright install` or `npx playwright install firefox webkit`. If installation is not approved or not possible, continue with available browsers and report cross-browser coverage as untested.
 

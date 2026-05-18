@@ -1,6 +1,6 @@
 # A28 Web Tester
 
-A Codex skill for focused browser-based web and UI/UX testing. Maintained by adhit28.
+A portable AI-agent skill for focused browser-based web and UI/UX testing, with Codex/OpenAI metadata included. Maintained by adhit28.
 
 ## What It Helps With
 
@@ -18,6 +18,8 @@ Invoke the skill from Codex:
 ```text
 $a28-web-tester test this app for broken links, blockers, scrolling, animations, and confusing UX
 ```
+
+For other LLM runtimes, use the same core `SKILL.md` workflow and check `adapters/` for runtime-specific notes.
 
 For cross-browser testing, ask explicitly:
 
@@ -39,5 +41,5 @@ npx playwright install firefox webkit
 Suggested GitHub topics:
 
 ```text
-codex-skill web-testing ui-ux qa playwright accessibility
+ai-skill codex-skill claude-skill web-testing ui-ux qa playwright accessibility
 ```
