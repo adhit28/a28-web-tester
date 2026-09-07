@@ -1,6 +1,12 @@
 # A28 Web Tester
 
-A portable AI-agent skill for focused browser-based web and UI/UX testing, with Codex/OpenAI metadata included. Maintained by adhit28.
+## Overview
+
+A reusable coding-agent skill for focused browser-based web and UI/UX testing, with an `agents/openai.yaml` metadata file for Codex. Maintained by adhit28.
+
+## Why Use It
+
+Use this skill when static code review is not enough to establish whether an interface works for users. It exercises real user flows in an available browser, captures reproducible browser, console, network, and screenshot evidence, and keeps a default pass focused on the highest-risk routes rather than implying exhaustive coverage.
 
 ## What It Helps With
 
@@ -11,7 +17,7 @@ A portable AI-agent skill for focused browser-based web and UI/UX testing, with 
 - Capturing console, network, screenshot, and reproduction evidence
 - Keeping default scope focused unless a full audit is requested
 
-## Usage
+## Use in Codex
 
 Invoke the skill from Codex:
 
@@ -27,7 +33,7 @@ For cross-browser testing, ask explicitly:
 $a28-web-tester run a cross-browser smoke test for this checkout flow
 ```
 
-## Dependencies
+## Requirements and Scope
 
 Use whatever browser tooling is already available. For Playwright-based browser checks, install browsers only when needed and approved:
 
@@ -35,6 +41,12 @@ Use whatever browser tooling is already available. For Playwright-based browser 
 npx playwright install
 npx playwright install firefox webkit
 ```
+
+Without a runnable target or browser access, the skill cannot establish browser behavior; it should report that coverage as untested. Cross-browser coverage is performed only when requested and supported by available browsers.
+
+## AI Model Support
+
+This package declares no model-specific requirement. In Codex, use the model configured for the session, provided it can load skills. Outside Codex, a coding agent may use the Markdown instructions when it can read `SKILL.md` and access a browser or browser-automation tool. The skill does not add model capabilities, browser binaries, credentials, or permissions.
 
 ## Repository Topics
 
