@@ -44,6 +44,11 @@ npx playwright install firefox webkit
 
 Without a runnable target or browser access, the skill cannot establish browser behavior; it should report that coverage as untested. Cross-browser coverage is performed only when requested and supported by available browsers.
 
+## Workflow references
+
+- [Anthropic webapp-testing](https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md#reconnaissance-then-action-pattern) informed the rendered-page inspection step before selecting and exercising controls.
+- [Microsoft Playwright CLI skill](https://github.com/microsoft/playwright/blob/main/packages/playwright-core/src/tools/skills/playwright-cli/SKILL.md#snapshots) informed the use of fresh snapshots and semantic locators to identify interactive controls as the page changes.
+
 ## AI Model Support
 
 This package declares no model-specific requirement. In Codex, use the model configured for the session, provided it can load skills. Outside Codex, a coding agent may use the Markdown instructions when it can read `SKILL.md` and access a browser or browser-automation tool. The skill does not add model capabilities, browser binaries, credentials, or permissions.

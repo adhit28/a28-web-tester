@@ -6,11 +6,9 @@ Do not run this entire checklist by default. Use a focused smoke and critical-fl
 
 ## Browser Coverage
 
-- Default to one available browser, usually Chromium, for focused testing.
-- For cross-browser requests, test Chromium, Firefox, and WebKit/Safari when available.
-- If requested browsers are missing, ask before installing Playwright browsers or dependencies.
-- If installation is skipped or blocked, continue with available browsers and list missing browsers under untested coverage.
-- Include WebKit or mobile Safari-style coverage when the app explicitly targets iOS/Safari behavior.
+- Use the requested browser and device targets. When cross-browser coverage is requested without targets, sample available engines appropriate to the users and app.
+- Record the actual browser or engine, operating system where relevant, viewport, and real or emulated device. Report Playwright WebKit or emulation as its own coverage when native Safari or a real iOS device is unavailable.
+- If a required browser cannot be installed within project permissions, continue with available browsers and list the missing coverage.
 
 ## Test Charter
 
@@ -25,7 +23,7 @@ Do not run this entire checklist by default. Use a focused smoke and critical-fl
 ## Setup
 
 - Identify routes, roles, auth state, feature flags, seed data, browser targets, viewport targets, and expected production base URL.
-- Start the app with the repo's normal command. If the app fails to run, capture the exact error and stop only after checking obvious setup instructions.
+- Connect to the existing authorized target first. Start a local server only when explicitly requested and permitted. If the target is unavailable, record why and continue applicable static or screenshot review with browser interactions marked unverified.
 - Open DevTools-equivalent telemetry: console messages, page errors, failed requests, and navigation events.
 - Record tested browser, viewport sizes, route list, and test account or fixture state when relevant.
 
@@ -40,7 +38,7 @@ Do not run this entire checklist by default. Use a focused smoke and critical-fl
 ## Links and Navigation
 
 - For focused passes, click primary nav, key CTAs, and obvious critical links only.
-- For full audits, click every visible primary nav item, footer link, sidebar item, card link, CTA, breadcrumb, and logo.
+- For a full audit, inventory visible links and controls. Follow in-scope navigation that is known to be read-only. For action-like links, inspect their target and use the state-changing action boundary in the main skill.
 - Check links with modified or dynamic destinations after selecting filters, tabs, or row items.
 - Verify external links use correct domains and new-tab behavior when appropriate.
 - Check disabled-looking links are not focusable/clickable unless intentional.
@@ -75,14 +73,14 @@ Do not run this entire checklist by default. Use a focused smoke and critical-fl
 
 - Submit required fields empty and verify inline errors.
 - Submit invalid formats, long text, special characters, pasted content, and leading/trailing spaces.
-- Verify success and error states after submission.
-- Confirm submit buttons prevent duplicate submissions and recover after failure.
+- Verify success and error states after a permitted submission with test data and sandbox integrations as applicable.
+- Check duplicate-submit protection and recovery in a controlled test environment where multiple attempts are authorized and safe.
 - Check checkbox, radio, select, autocomplete, date, file, slider, and toggle controls by keyboard and pointer.
 - Confirm user-entered data persists, resets, or clears according to expected flow.
 
 ## Trust and Destructive Actions
 
-- Test delete, cancel, refund, payment, checkout, account change, permission change, publish, and irreversible flows when present.
+- For delete, cancel, refund, payment, checkout, account change, permission change, publish, and irreversible flows, verify the visible path to the safe boundary. Submit only in an authorized test environment with disposable data and sandboxed integrations. Report any untested outcome.
 - Confirm destructive actions have appropriate confirmation, clear consequences, and an undo or recovery path when expected.
 - Verify success messages are truthful: the UI should not claim completion before the server confirms it.
 - Check that failed destructive or payment actions leave data in a recoverable state.
@@ -137,21 +135,15 @@ Do not run this entire checklist by default. Use a focused smoke and critical-fl
 Use a concise matrix in the final report for non-trivial passes:
 
 ```markdown
-| Area | Role/state | Viewport | Actions tested | Evidence |
+| Area | Role/state | Browser and viewport | Actions tested | Evidence |
 | --- | --- | --- | --- | --- |
-| /example | signed in | mobile | nav, form submit, error state | screenshot, console clean |
+| /example | signed-in test account | WebKit, 390 × 844 emulated | nav, test form submit, error state | screenshot, console clean |
 ```
-
-## Severity Guide
-
-- **Critical**: Prevents app load, login, checkout/payment, data save, or a business-critical workflow for most users.
-- **High**: Breaks an important flow, causes data loss, blocks navigation, traps users, or produces a visibly wrong destination/state.
-- **Medium**: Important usability, responsive, accessibility, animation, or error-handling issue with a workaround.
-- **Low**: Minor polish, copy, spacing, non-blocking console noise, or edge-case behavior.
 
 ## Evidence Standards
 
-- Include route, viewport, browser, visible text/selector, steps, observed result, expected result, and console/network evidence when applicable.
+- Use the severity scale in [the main skill](../SKILL.md). Include route, viewport, browser, visible text or selector, steps, observed result, expected result, and console or network evidence when applicable.
 - Attach or reference screenshots for visual issues such as overlap, clipping, wrong state, or animation end-state problems.
+- Mask personal data, authentication tokens, and sensitive request or response values in captured evidence.
 - Separate confirmed issues from assumptions, questions, and out-of-scope observations.
 - Include user impact and suggested fix direction when clear, but do not invent requirements or solutions that are not supported by the product context.
