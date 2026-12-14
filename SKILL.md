@@ -22,6 +22,10 @@ Follow project browser setup and installation permissions. Choose representative
 
 Respect authorized roles and data on shared or live targets. Actions that persist changes, message, publish, bill, refund, delete, change permissions or create external resources require an authorized test environment, disposable fixtures and sandbox integrations. Otherwise stop before submission and report the untested outcome. Mask credentials, tokens and personal data in captured evidence.
 
+For every new file, follow project instructions, tooling and nearby examples for naming and placement. Reuse folders and leave unrelated files in place.
+
+Store screenshots, traces and logs in a private task folder outside the project. Separate before/after evidence by phase. Report inline by default. Reuse the project’s existing external report folder and layout across skills. Otherwise save requested HTML reports with unique names under the sibling `<project>-reports/web-test/YYYY-MM-DD/`. Keep evidence and reports out of commits.
+
 ## Exercise and observe
 
 1. Capture console and network errors from entry when supported. Wait for the relevant visible control or state. Inspect the rendered page through a snapshot, DOM or screenshot.
