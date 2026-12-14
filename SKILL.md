@@ -5,29 +5,35 @@ description: Exercise an existing website or web app in a real browser to reprod
 
 # A28 Web Tester
 
-Test the existing interface as the intended user. Start with the requested route or flow and only broaden coverage when needed or requested. Route repository and release checks to `a28-qa-assistant` and design work to `a28-ui-ux-assistant` when available. Use browser findings to guide any requested fixes.
+Test the interface as the intended user. Start with the requested flow. Broaden only as needed or requested. Use findings to guide requested fixes. When available, use `a28-qa-assistant` for repository or release checks and `a28-ui-ux-assistant` for design work.
 
-## Set Up the Pass
+## Choose coverage
 
-1. Identify the authorized target URL or static artifact, relevant role, test data, and observable success for the task. For example, a search test ends when the result list reflects the query and an empty query can be recovered from.
-2. Use the existing reachable app, preview, or browser-openable static artifact. Start a local server, including through a browser test runner, only if explicitly requested and permitted. If an authorized target or browser is unavailable, inspect available screenshots or source, say which behavior remains unverified, and keep the results scoped to that evidence.
-3. Choose a representative browser and viewport for the reported issue or intended audience. Sample desktop and mobile for responsive or broad UI checks and honor narrower requests. Record the actual browser or engine, viewport, and device or emulation used. For requested cross-browser coverage, use available browsers that match the requested targets and mark missing coverage. Follow the project's browser setup and installation permissions.
+- **Reproduction.** Match the reported route, role, state, browser and viewport. Isolate the smallest repeatable failure.
+- **Smoke test.** Follow the critical path to visible success. Try a relevant safe invalid input, empty state or recovery.
+- **Responsive review.** Check desktop and mobile unless a narrower scope is requested. Verify intermediate sizes around relevant layout changes.
+- **Comprehensive audit.** Use the [UI/UX testing checklist](references/ui-ux-testing-checklist.md) for broad or exhaustive coverage. Include representative desktop and mobile flows and track gaps.
 
-On shared or live targets, stay within the authorized roles and data. Use disposable fixtures and sandbox integrations in an authorized test environment before submitting actions that persist changes, send messages, publish, bill, refund, delete, change permissions, or create external resources. If that setup is missing, stop before the side-effecting action and report which outcome is untested. Mask credentials, tokens, and personal data in screenshots and runtime evidence.
+## Set boundaries
 
-## Observe, Interact, Verify
+Identify the authorized URL or static artifact, test data, role and observable success. Use an existing reachable app, preview or browser-openable file. Start a local server, including via a test runner, only when explicitly requested and permitted. If the target or browser is unavailable, inspect available screenshots or source. Mark unverified interactions and limit conclusions to observed evidence.
 
-1. At the entry route, capture console and network errors when supported. Wait for the relevant visible control or page state to be ready, then inspect the rendered page through a snapshot, DOM, or screenshot. Identify what the user can see and operate.
-2. Use fresh accessibility snapshot references or semantic locators, such as role and accessible name. Re-inspect after navigation or a material UI change, including dialogs, rerenders, or viewport changes. Use a fresh test context to rule out stale state when it matters.
-3. Exercise the primary path through a visible completion condition. Target the condition directly with an assertion or observable state, such as an updated row, persisted result, or correct URL. Prefer this to fixed sleeps or waiting for all network traffic to stop. For relevant edge cases, try a safe invalid input, empty state, keyboard interaction, or recovery path.
-4. Correlate console, network, and visual symptoms with the action that triggered them. Capture the smallest screenshot, trace, or log that explains a material issue. Record expected and observed behavior, the failing step, and any workaround. For link checks, limit automatic navigation to confirmed read-only HTTP(S) routes in scope. Inspect action links and external destinations without triggering their side effects.
-5. For layout and accessibility findings, check visible state, scroll reachability, focus and keyboard operation, and relevant viewport sizes. Use the [UI/UX testing checklist](references/ui-ux-testing-checklist.md) for broad or exhaustive testing.
+Follow project browser setup and installation permissions. Choose representative browsers and viewports. For cross-browser requests match requested targets and report unavailable coverage. Record the actual engine, viewport and device or emulation.
+
+Respect authorized roles and data on shared or live targets. Actions that persist changes, message, publish, bill, refund, delete, change permissions or create external resources require an authorized test environment, disposable fixtures and sandbox integrations. Otherwise stop before submission and report the untested outcome. Mask credentials, tokens and personal data in captured evidence.
+
+## Exercise and observe
+
+1. Capture console and network errors from entry when supported. Wait for the relevant visible control or state. Inspect the rendered page through a snapshot, DOM or screenshot.
+2. Use fresh accessibility references or semantic locators such as role and accessible name. Reinspect after navigation, dialogs, rerenders, viewport changes or other material changes. Try a fresh context when stale state may matter.
+3. Assert the visible completion condition directly, such as an updated row, persisted result or correct URL. Avoid fixed sleeps and global network-idle waits. Check scroll reachability, visibility, keyboard operation and focus for relevant layout and accessibility issues.
+4. Correlate visual, console and network symptoms with the triggering action. Capture the smallest useful screenshot, trace or log. For link checks, automatically navigate only confirmed read-only HTTP(S) routes in scope. Inspect action links and external destinations without triggering side effects.
 
 ## Report
 
-Lead with confirmed findings by severity. Include the route, relevant role or fixture, browser and viewport, short steps, expected and observed result, impact, and evidence. For a scoped pass, state whether the tested user flow reached its success criterion. List important untested steps and the reason. Keep design suggestions and observations that lack reproduction separate from confirmed behavior.
+State whether the flow reached its success criterion. Lead with confirmed findings by severity. Include route, role or fixture, browser, viewport, short steps, expected and observed results, failing step, impact, evidence and available workaround. Name important untested steps and reasons. Separate design suggestions and unreproduced observations from confirmed behavior.
 
 - **Blocker** — Prevents a critical flow for the affected audience or causes material data loss.
-- **High** — Breaks an important path or creates a serious accessibility or interaction failure.
+- **High** — Breaks an important path or causes a serious accessibility or interaction failure.
 - **Medium** — Degrades a task with a reasonable workaround or affects a non-core path.
-- **Low** — Minor polish, copy, or interaction defect with limited impact.
+- **Low** — Minor polish, copy or interaction defect with limited impact.
